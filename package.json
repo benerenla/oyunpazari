@@ -1,0 +1,36 @@
+{
+  "name": "oyunpazari",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:setup": "node --env-file=.env.local scripts/setup.mjs",
+    "db:activate": "node --env-file=.env.local scripts/activate-storefront.mjs",
+    "db:identity": "node --env-file=.env.local scripts/setup-identity.mjs",
+    "db:payouts": "node --env-file=.env.local scripts/migrate-payout-bank.mjs",
+    "format": "prettier --write app components lib scripts next.config.ts tsconfig.json package.json README.md",
+    "test:smoke": "node scripts/smoke.mjs",
+    "package:ubuntu": "node scripts/package-ubuntu.mjs"
+  },
+  "dependencies": {
+    "@fontsource/poppins": "6.0.0",
+    "bcryptjs": "3.0.3",
+    "lucide-react": "^1.98.0",
+    "mysql2": "3.27.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
+  }
+}

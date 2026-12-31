@@ -1,0 +1,270 @@
+{
+  "method": "Built-in imagegen, reference-image edit mode. Existing photographs/screenshots retained; no generated replacement illustrations used.",
+  "images": [
+    {
+      "id": 1,
+      "original": "/images/listings/valorant.png",
+      "cleaned": "/images/listings/cleaned/1.png"
+    },
+    {
+      "id": 2,
+      "original": "/images/listings/lol.png",
+      "cleaned": "/images/listings/cleaned/2.png"
+    },
+    {
+      "id": 3,
+      "original": "/images/listings/pubg.png",
+      "cleaned": "/images/listings/cleaned/3.png"
+    },
+    {
+      "id": 4,
+      "original": "/images/listings/steam.png",
+      "cleaned": "/images/listings/cleaned/4.png"
+    },
+    {
+      "id": 5,
+      "original": "/images/listings/knight.png",
+      "cleaned": "/images/listings/cleaned/5.png"
+    },
+    {
+      "id": 6,
+      "original": "/images/listings/metin.png",
+      "cleaned": "/images/listings/cleaned/6.png"
+    },
+    {
+      "id": 7,
+      "original": "/images/listings/roblox.png",
+      "cleaned": "/images/listings/cleaned/7.png"
+    },
+    {
+      "id": 8,
+      "original": "/images/listings/wow.png",
+      "cleaned": "/images/listings/cleaned/8.png"
+    },
+    {
+      "id": 9,
+      "original": "/images/listings/imported/valorant-1b004f53fa29c9e7.png",
+      "cleaned": "/images/listings/cleaned/9.png"
+    },
+    {
+      "id": 10,
+      "original": "/images/listings/imported/valorant-9647a0e78194b6fd.png",
+      "cleaned": "/images/listings/cleaned/10.png"
+    },
+    {
+      "id": 11,
+      "original": "/images/listings/imported/valorant-f71bf82a247964dc.png",
+      "cleaned": "/images/listings/cleaned/11.png"
+    },
+    {
+      "id": 12,
+      "original": "/images/listings/imported/valorant-2fb1cbbec0cb1755.png",
+      "cleaned": "/images/listings/cleaned/12.png"
+    },
+    {
+      "id": 13,
+      "original": "/images/listings/imported/valorant-1dff1ce07330c709.png",
+      "cleaned": "/images/listings/cleaned/13.png"
+    },
+    {
+      "id": 14,
+      "original": "/images/listings/imported/valorant-416bd8812b8db721.png",
+      "cleaned": "/images/listings/cleaned/14.png"
+    },
+    {
+      "id": 15,
+      "original": "/images/listings/imported/lol-eae9b785c97c5e7b.png",
+      "cleaned": "/images/listings/cleaned/15.png"
+    },
+    {
+      "id": 16,
+      "original": "/images/listings/imported/lol-91e8e2aa499eee84.png",
+      "cleaned": "/images/listings/cleaned/16.png"
+    },
+    {
+      "id": 17,
+      "original": "/images/listings/imported/lol-7ac1c34fdb7ae71b.png",
+      "cleaned": "/images/listings/cleaned/17.png"
+    },
+    {
+      "id": 18,
+      "original": "/images/listings/imported/lol-817a7e6a7f61c84c.png",
+      "cleaned": "/images/listings/cleaned/18.png"
+    },
+    {
+      "id": 19,
+      "original": "/images/listings/imported/lol-f064d9e87eb3a92a.png",
+      "cleaned": "/images/listings/cleaned/19.png"
+    },
+    {
+      "id": 20,
+      "original": "/images/listings/imported/lol-5e21407a7fa3d7e4.png",
+      "cleaned": "/images/listings/cleaned/20.png"
+    },
+    {
+      "id": 21,
+      "original": "/images/listings/imported/pubg-7885fe3ddc0d9f88.png",
+      "cleaned": "/images/listings/cleaned/21.png"
+    },
+    {
+      "id": 22,
+      "original": "/images/listings/imported/pubg-9168a5781ee1a120.png",
+      "cleaned": "/images/listings/cleaned/22.png"
+    },
+    {
+      "id": 23,
+      "original": "/images/listings/imported/pubg-a55d18ad32e4927b.png",
+      "cleaned": "/images/listings/cleaned/23.png"
+    },
+    {
+      "id": 24,
+      "original": "/images/listings/imported/pubg-3c0efcc6a1b546a4.png",
+      "cleaned": "/images/listings/cleaned/24.png"
+    },
+    {
+      "id": 25,
+      "original": "/images/listings/imported/pubg-cb72907051347c4c.png",
+      "cleaned": "/images/listings/cleaned/25.png"
+    },
+    {
+      "id": 26,
+      "original": "/images/listings/imported/pubg-9dbf8e032f699659.png",
+      "cleaned": "/images/listings/cleaned/26.png"
+    },
+    {
+      "id": 27,
+      "original": "/images/listings/imported/steam-4e5725efed60239b.png",
+      "cleaned": "/images/listings/cleaned/27.png"
+    },
+    {
+      "id": 28,
+      "original": "/images/listings/imported/steam-f7fd0aab5669ee3e.png",
+      "cleaned": "/images/listings/cleaned/28.png"
+    },
+    {
+      "id": 29,
+      "original": "/images/listings/imported/steam-4fdf168064bb4906.png",
+      "cleaned": "/images/listings/cleaned/29.png"
+    },
+    {
+      "id": 30,
+      "original": "/images/listings/imported/steam-4cf7c9a8b407424f.png",
+      "cleaned": "/images/listings/cleaned/30.png"
+    },
+    {
+      "id": 31,
+      "original": "/images/listings/imported/steam-9102422e8c113e58.png",
+      "cleaned": "/images/listings/cleaned/31.png"
+    },
+    {
+      "id": 32,
+      "original": "/images/listings/imported/steam-d68403350813bcdb.png",
+      "cleaned": "/images/listings/cleaned/32.png"
+    },
+    {
+      "id": 33,
+      "original": "/images/listings/imported/steam-f490837dcb948a66.png",
+      "cleaned": "/images/listings/cleaned/33.png"
+    },
+    {
+      "id": 38,
+      "original": "/images/listings/imported/steam-9336a46ced483cd0.png",
+      "cleaned": "/images/listings/cleaned/38.png"
+    },
+    {
+      "id": 39,
+      "original": "/images/listings/imported/knight-2778f3bc6fb72e68.png",
+      "cleaned": "/images/listings/cleaned/39.png"
+    },
+    {
+      "id": 40,
+      "original": "/images/listings/imported/knight-63f840751f19ec98.png",
+      "cleaned": "/images/listings/cleaned/40.png"
+    },
+    {
+      "id": 41,
+      "original": "/images/listings/imported/knight-bd38a65f9e4d778c.png",
+      "cleaned": "/images/listings/cleaned/41.png"
+    },
+    {
+      "id": 42,
+      "original": "/images/listings/imported/knight-d51216859d129a80.png",
+      "cleaned": "/images/listings/cleaned/42.png"
+    },
+    {
+      "id": 43,
+      "original": "/images/listings/imported/knight-64b458899473c84c.png",
+      "cleaned": "/images/listings/cleaned/43.png"
+    },
+    {
+      "id": 44,
+      "original": "/images/listings/imported/knight-3103bc244d1f09d8.png",
+      "cleaned": "/images/listings/cleaned/44.png"
+    },
+    {
+      "id": 45,
+      "original": "/images/listings/imported/metin-740b05d243da598b.png",
+      "cleaned": "/images/listings/cleaned/45.png"
+    },
+    {
+      "id": 51,
+      "original": "/images/listings/imported/roblox-37ee4d7319dc20f9.png",
+      "cleaned": "/images/listings/cleaned/51.png"
+    },
+    {
+      "id": 52,
+      "original": "/images/listings/imported/roblox-926e59988f91be28.png",
+      "cleaned": "/images/listings/cleaned/52.png"
+    },
+    {
+      "id": 53,
+      "original": "/images/listings/imported/roblox-603a5906d906163e.png",
+      "cleaned": "/images/listings/cleaned/53.png"
+    },
+    {
+      "id": 54,
+      "original": "/images/listings/imported/roblox-da2bb8da4459782d.png",
+      "cleaned": "/images/listings/cleaned/54.png"
+    },
+    {
+      "id": 55,
+      "original": "/images/listings/imported/roblox-b3a1d0296f0c1bfb.png",
+      "cleaned": "/images/listings/cleaned/55.png"
+    },
+    {
+      "id": 56,
+      "original": "/images/listings/imported/roblox-edb376520a42ed71.png",
+      "cleaned": "/images/listings/cleaned/56.png"
+    },
+    {
+      "id": 57,
+      "original": "/images/listings/imported/wow-d52fcb91c22fbb73.png",
+      "cleaned": "/images/listings/cleaned/57.png"
+    },
+    {
+      "id": 58,
+      "original": "/images/listings/imported/wow-2abcc53c9108c9d7.png",
+      "cleaned": "/images/listings/cleaned/58.png"
+    },
+    {
+      "id": 59,
+      "original": "/images/listings/imported/wow-aa389b558cf3c9c1.png",
+      "cleaned": "/images/listings/cleaned/59.png"
+    },
+    {
+      "id": 60,
+      "original": "/images/listings/imported/wow-afd3c421518d6aa9.png",
+      "cleaned": "/images/listings/cleaned/60.png"
+    },
+    {
+      "id": 61,
+      "original": "/images/listings/imported/wow-70f0f1048f98bef8.png",
+      "cleaned": "/images/listings/cleaned/61.png"
+    },
+    {
+      "id": 62,
+      "original": "/images/listings/imported/wow-56a0c778f5ea223d.png",
+      "cleaned": "/images/listings/cleaned/62.png"
+    }
+  ]
+}

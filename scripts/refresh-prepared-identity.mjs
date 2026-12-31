@@ -1,0 +1,77 @@
+import { readFile, writeFile } from "node:fs/promises";
+const path = new URL("../database/prepared-listings.json", import.meta.url);
+const listings = JSON.parse(await readFile(path, "utf8"));
+const names = [
+  "mert51",
+  "imooelo",
+  "gecekapatanı",
+  "bakiyok",
+  "kaan.exe",
+  "melisw",
+  "nebakiyon",
+  "seroo07",
+  "rüzgar61",
+  "berkoss",
+  "ecelika",
+  "ufukxd",
+  "seninbenim",
+  "ahmet1905",
+  "hazal.jpg",
+  "nedenben",
+  "arda16",
+  "isimYok",
+  "ayazzz",
+  "denizbey",
+  "kafamdaginik",
+  "sudeee",
+  "onur.34",
+  "bi_saniye",
+  "mavilimon",
+  "barisss",
+  "yasemin9",
+  "yokartık",
+  "eren06",
+  "duruyolcu",
+  "alpernw",
+  "selin.txt",
+  "batu1907",
+  "caykoy",
+  "eliff",
+  "bosverabi",
+  "umut61",
+  "morbulut",
+  "yigito",
+  "birazuyku",
+  "cemre_",
+  "yavuz27",
+  "açkapıyı",
+  "dilara.x",
+  "kerem55",
+  "naberlan",
+  "asli.jpeg",
+  "busraymis",
+  "burak17",
+  "durbi",
+  "nazlım",
+  "furkan.w",
+  "oylesine13",
+  "melo35",
+  "kapattimgittim",
+  "ezgi.mp3",
+  "tuna_",
+  "anıl09",
+  "cevrimdisi",
+  "emrexd",
+  "yagmurum",
+  "kimolcam",
+];
+if (listings.length > names.length)
+  throw new Error("Her ilan için benzersiz hazırlık adı ekleyin.");
+for (let i = 0; i < listings.length; i++) {
+  const listing = listings[i];
+  listing.seller = names[i];
+}
+await writeFile(path, JSON.stringify(listings, null, 2) + "\n");
+console.log(
+  `${listings.length} hazırlık ilanının adı güncellendi. Mevcut fotoğraflar ve kayıtlı kullanıcı adları değiştirilmedi.`,
+);

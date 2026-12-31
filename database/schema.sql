@@ -1,0 +1,163 @@
+CREATE TABLE IF NOT EXISTS auth_attempts (
+ attempt_key CHAR(64) PRIMARY KEY,
+ attempts INT UNSIGNED NOT NULL DEFAULT 1,
+ window_start DATETIME NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS users (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(60) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE,
+ password_hash VARCHAR(255) NOT NULL,
+ role ENUM('user','admin') NOT NULL DEFAULT 'user',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS sessions (
+ token_hash CHAR(64) PRIMARY KEY,
+ user_id BIGINT UNSIGNED NOT NULL,
+ expires_at DATETIME NOT NULL,
+ INDEX(expires_at),
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS listings (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ seller_id BIGINT UNSIGNED NOT NULL,
+ title VARCHAR(120) NOT NULL,
+ game VARCHAR(80) NOT NULL,
+ kind VARCHAR(40) NOT NULL,
+ price DECIMAL(12,2) NOT NULL,
+ stock INT UNSIGNED NOT NULL,
+ description TEXT NOT NULL,
+ theme VARCHAR(30) NOT NULL,
+ image VARCHAR(240) NULL,
+ auto_delivery BOOLEAN NOT NULL DEFAULT 0,
+ status ENUM('pending','active','rejected') NOT NULL DEFAULT 'pending',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(status,game),
+ FOREIGN KEY(seller_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS orders (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ buyer_id BIGINT UNSIGNED NOT NULL,
+ listing_id BIGINT UNSIGNED NOT NULL,
+ total DECIMAL(12,2) NOT NULL,
+ status ENUM('payment_pending','paid','delivered','cancelled') NOT NULL DEFAULT 'payment_pending',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(buyer_id,status),
+ FOREIGN KEY(buyer_id) REFERENCES users(id),
+ FOREIGN KEY(listing_id) REFERENCES listings(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS wallet_accounts (
+ user_id BIGINT UNSIGNED PRIMARY KEY,
+ balance_cents BIGINT UNSIGNED NOT NULL DEFAULT 0,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS wallet_ledger (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id BIGINT UNSIGNED NOT NULL,
+ delta_cents BIGINT NOT NULL,
+ balance_after_cents BIGINT UNSIGNED NOT NULL,
+ reason VARCHAR(240) NOT NULL,
+ actor_id BIGINT UNSIGNED NOT NULL,
+ order_id BIGINT UNSIGNED NULL,
+ request_key CHAR(36) NOT NULL UNIQUE,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id),
+ FOREIGN KEY(actor_id) REFERENCES users(id),
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ INDEX(user_id,created_at)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS delivery_inventory (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ listing_id BIGINT UNSIGNED NOT NULL,
+ payload TEXT NOT NULL,
+ fingerprint CHAR(64) NOT NULL UNIQUE,
+ order_id BIGINT UNSIGNED NULL UNIQUE,
+ added_by BIGINT UNSIGNED NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ delivered_at DATETIME NULL,
+ FOREIGN KEY(listing_id) REFERENCES listings(id),
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(added_by) REFERENCES users(id),
+ INDEX(listing_id,order_id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS purchase_requests (
+ request_key CHAR(36) PRIMARY KEY,
+ user_id BIGINT UNSIGNED NOT NULL,
+ listing_id BIGINT UNSIGNED NOT NULL,
+ order_id BIGINT UNSIGNED NULL,
+ FOREIGN KEY(user_id) REFERENCES users(id),
+ FOREIGN KEY(listing_id) REFERENCES listings(id),
+ FOREIGN KEY(order_id) REFERENCES orders(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS prepared_listings (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ title VARCHAR(120) NOT NULL,
+ game VARCHAR(80) NOT NULL,
+ kind VARCHAR(40) NOT NULL,
+ price DECIMAL(12,2) NOT NULL,
+ stock INT UNSIGNED NOT NULL,
+ description TEXT NOT NULL,
+ seller_alias VARCHAR(60) NOT NULL,
+ theme VARCHAR(30) NOT NULL,
+ image VARCHAR(240) NULL,
+ source_page VARCHAR(240) NULL,
+ assigned_listing_id BIGINT UNSIGNED NULL,
+ FOREIGN KEY(assigned_listing_id) REFERENCES listings(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS seller_bank_accounts (
+ user_id BIGINT UNSIGNED PRIMARY KEY,
+ iban_payload TEXT NOT NULL,
+ holder_name VARCHAR(120) NOT NULL,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(user_id) REFERENCES users(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS listing_delivery_text (
+ listing_id BIGINT UNSIGNED PRIMARY KEY,
+ payload TEXT NOT NULL,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ FOREIGN KEY(listing_id) REFERENCES listings(id)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS order_fulfillments (
+ order_id BIGINT UNSIGNED PRIMARY KEY,
+ seller_id BIGINT UNSIGNED NOT NULL,
+ amount_cents BIGINT UNSIGNED NOT NULL,
+ delivery_payload TEXT NOT NULL,
+ stage ENUM('waiting_seller','waiting_buyer','confirmed','paid','disputed','refunded') NOT NULL DEFAULT 'waiting_seller',
+ video_ack_at DATETIME NOT NULL,
+ purchased_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ seller_confirmed_at DATETIME NULL,
+ buyer_confirmed_at DATETIME NULL,
+ dispute_reason TEXT NULL,
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(seller_id) REFERENCES users(id),
+ INDEX(seller_id,stage)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS seller_payouts (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_id BIGINT UNSIGNED NOT NULL UNIQUE,
+ seller_id BIGINT UNSIGNED NOT NULL,
+ amount_cents BIGINT UNSIGNED NOT NULL,
+ iban_payload TEXT NULL,
+ holder_name VARCHAR(120) NULL,
+ status ENUM('awaiting_bank','awaiting_buyer','queued','blocked','paid','cancelled') NOT NULL DEFAULT 'awaiting_buyer',
+ deadline_at DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ paid_at DATETIME NULL,
+ paid_by BIGINT UNSIGNED NULL,
+ bank_reference VARCHAR(120) NULL UNIQUE,
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(seller_id) REFERENCES users(id),
+ FOREIGN KEY(paid_by) REFERENCES users(id),
+ INDEX(status,deadline_at)
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS order_events (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ order_id BIGINT UNSIGNED NOT NULL,
+ actor_id BIGINT UNSIGNED NOT NULL,
+ event VARCHAR(60) NOT NULL,
+ detail TEXT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY(order_id) REFERENCES orders(id),
+ FOREIGN KEY(actor_id) REFERENCES users(id),
+ INDEX(order_id,created_at)
+) ENGINE=InnoDB;

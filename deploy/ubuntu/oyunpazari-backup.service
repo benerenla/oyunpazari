@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up OyunPazari database and encryption key
+After=mariadb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/oyunpazari-backup
+UMask=0077
+ProtectHome=true
+PrivateTmp=true
